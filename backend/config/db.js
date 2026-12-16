@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-let isConnected = false;
+let cachedPromise = null;
 
 export async function connectDB() {
   const uri = process.env.MONGODB_URI;
@@ -9,20 +9,31 @@ export async function connectDB() {
     return false;
   }
 
-  try {
-    await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    isConnected = true;
-    console.log(`MongoDB connected: ${mongoose.connection.host}`);
+  if (mongoose.connection.readyState === 1) {
     return true;
-  } catch (error) {
-    isConnected = false;
-    console.warn(`MongoDB connection unavailable (${error.message}). Enquiries will not persist until MongoDB is running.`);
-    return false;
   }
+
+  if (!cachedPromise) {
+    cachedPromise = mongoose
+      .connect(uri, {
+        serverSelectionTimeoutMS: 5000,
+      })
+      .then(() => {
+        console.log(`MongoDB connected: ${mongoose.connection.host}`);
+        return true;
+      })
+      .catch((error) => {
+        cachedPromise = null;
+        console.warn(
+          `MongoDB connection unavailable (${error.message}). Enquiries will not persist until MongoDB is running.`
+        );
+        return false;
+      });
+  }
+
+  return cachedPromise;
 }
 
 export function getDbStatus() {
-  return isConnected && mongoose.connection.readyState === 1;
+  return mongoose.connection.readyState === 1;
 }

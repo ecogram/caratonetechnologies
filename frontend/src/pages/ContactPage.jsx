@@ -14,6 +14,8 @@ import {
 import { COMPANY_INFO, SERVICES } from '../data/siteData';
 import { AnimatedSection } from '../animations';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
 const INPUT_CLASS =
   'mt-1.5 w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-[#1A1A1A] outline-none transition-all duration-200 focus:border-[#E31E24] focus:ring-4 focus:ring-[#E31E24]/15 focus:shadow-[0_0_12px_rgba(227,30,36,0.12)]';
 
@@ -51,7 +53,7 @@ export default function ContactPage() {
     setStatus({ type: 'idle', message: '' });
 
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await fetch(`${API_BASE_URL}/api/enquiries`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),

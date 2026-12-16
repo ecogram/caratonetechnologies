@@ -1,15 +1,8 @@
 import express from 'express';
-import { getDbStatus } from '../config/db.js';
+import { getHealthStatus } from '../controllers/healthController.js';
 
 const router = express.Router();
 
-router.get('/', (_req, res) => {
-  res.json({
-    success: true,
-    service: 'Caratone Technologies API',
-    database: getDbStatus() ? 'connected' : 'disconnected',
-    timestamp: new Date().toISOString(),
-  });
-});
+router.get('/', getHealthStatus);
 
 export default router;

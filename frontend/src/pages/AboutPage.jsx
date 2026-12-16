@@ -138,7 +138,7 @@ export default function AboutPage() {
               <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#E31E24] text-2xl font-bold text-white">
                 A
               </div>
-              <h3 className="mt-4 text-xl font-bold text-[#1A1A1A]">Amit</h3>
+              <h3 className="mt-4 text-xl font-bold text-[#1A1A1A]">Surya Kant</h3>
               <p className="text-sm font-semibold text-[#E31E24]">
                 Founder, Caratone Technologies
               </p>
